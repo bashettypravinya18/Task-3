@@ -1,0 +1,18 @@
+Inputs are enable signal,reset,input_a,input_b
+Output is expected output
+Logic used is and logic(multiplication operation)
+Multiplying all the inputs
+Used logic is
+expected_output = (~reset) & enable & input_a & input_b
+Tools used
+Verilog
+Icarus Verilog/EDA Playground
+Verification
+If reset=0,enable=1,input_a=1,input_b=1
+output=1
+Result:Pass
+Reason:The AND gate performs multiplication operation,if reset=0,enable=1,the circuit is on then the output is based on inputs and if input_a=1,input_b=1,the output is 1
+Test bench contains three test cases of
+a=0,b=0;
+a=1,b=0;
+a=1,b=1;

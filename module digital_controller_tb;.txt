@@ -1,0 +1,30 @@
+module digital_controller_tb;
+
+reg r,e,a,b;
+wire o;
+
+digital_controller x1(
+    .reset(r),
+    .enable(e),
+    .input_a(a),
+    .input_b(b),
+    .expected_output(o)
+);
+
+initial begin
+    r = 0;
+    e = 1;
+
+    a = 0; b = 1; #10;
+    a = 1; b = 0; #10;
+    a = 1; b = 1; #10;
+
+    $finish;
+end
+
+initial begin
+    $dumpfile("dump.vcd");
+    $dumpvars(0,digital_controller_tb);
+end
+
+endmodule
